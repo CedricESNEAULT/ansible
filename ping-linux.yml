@@ -1,0 +1,9 @@
+---
+- name: Test de connexion (Ping)
+  hosts: all
+  become: false  # Pas besoin d'être sudo pour un ping
+  gather_facts: false # Accélère le test en sautant la collecte d'infos
+
+  tasks:
+    - name: Ping la machine
+      ansible.builtin.ping:
